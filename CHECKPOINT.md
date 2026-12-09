@@ -25,3 +25,6 @@ Añadido docs/ARCHITECTURE.md: contrato de contenidos, arquitectura incremental,
 
 ## V0.2.2 — 09/12/2026
 Guía preparatoria desplegable por nivel SESH, con enlace a las referencias ya presentes y advertencia de transliteración. No se añaden signos, fuentes externas ni activos; formulación original basada en contenidos previos (consulta registrada 08/12). Derechos de redistribución de fuentes no asumidos. QA: compilación sintáctica V8 de ambos JS y comprobación de sincronización inline; navegador, lector de pantalla y revisión científica pendientes. Maestro 404, aplicado núcleo. Próximo: probar interacción y persistencia nativa, auditar licencias primarias. Sin cambios en main.
+
+## Auditoría de derechos — 09/12/2026
+Añadido docs/LICENSE-AUDIT.md; verificación primaria de README JSesh y política Met, corrección de licencia JSesh a CeCILL-C con excepciones por archivo. Cinco recursos restantes sin autorización de integración. Lectura posterior del registro idéntica al contenido enviado. Sin cambios ejecutables, pruebas de navegador no realizadas. Maestro en develop: 404; núcleo aplicado. Versión V0.2.2 conservada. Próximo: completar licencias y pruebas de SESH.
