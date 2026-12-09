@@ -1,0 +1,18 @@
+# KEMET V0.2 — 8 diciembre 2026
+Proyecto independiente. Se recuperaron los archivos V0.1 y se preservó su visor geométrico, desafío y biblioteca. Automatización KEMET /LOOP verificada activa, ejecución manual en esta conversación. Protocolo núcleo NUBRA-MAX disponible; archivo maestro no recuperado (404 en turno previo).
+
+## Entrega
+SESH: 3 niveles seleccionables, 4 ejercicios cada uno; 12 ítems totales, cuatro signos Unicode, feedback y enlace bibliográfico por ejercicio, repaso de errores inmediato y aciertos tras 1/2/4/8/14 días, progreso localStorage con degradación a memoria de sesión; controles de teclado, estados de foco, descripción textual opcional de símbolos. Sin cuentas, red de pago ni recursos copiados. Nombres provisionales. Descripciones y ejercicios propios; revisión de egiptólogo humano pendiente. No se distribuyen fuentes tipográficas.
+
+## Fuentes de esta iteración (consulta 08/12/2026)
+- Université de Liège: https://www.reflexions.uliege.be/cms/c_18243/en/the-writings-and-languages-of-ancient-egypt — funciones de signos.
+- Oxford Handbook: https://academic.oup.com/edited-volume/43506/chapter/364131674 — funciones, D21/r, fonogramas. Acceso al texto completo no comprobado; se usaron extractos indexados.
+- Lista Gardiner (transcripción secundaria): https://www.egyptianhieroglyphs.net/gardiners-sign-list/ — G17/m y N35/n. Contraste adicional https://hieroglyphs.app/learn/how-to-read-egyptian-hieroglyphs/; cotejo de edición académica pendiente.
+- The Met: https://www.metmuseum.org/art/collection/search/546309 — anj y vida.
+- Licencias de fuentes: no se presupone permiso de redistribución; enlaces y formulaciones originales, sin imágenes, corpus ni texto copiado. Auditoría de repositorios aún pendiente.
+
+## QA reproducible
+`node --check app.js`; `node --check sesh.js`; `python test_sesh.py` (Playwright, Chromium /usr/bin/chromium). PASS a 1280x900 y 390x844: 12 ejercicios, feedback y enlace, repaso de error, rehidratación simulada, sin overflow ni errores JS, rotación/restablecimiento y 9 fichas previas. Acceso localhost bloqueado por política del navegador, por eso se usó HTML inline con fixture localStorage; persistencia nativa y recarga real pendientes. Se requieren auditoría WCAG completa, iOS físico y verificación tipográfica. No se probó despliegue ni destino de cada enlace. No se garantiza disponibilidad de artefactos en futuros ciclos.
+
+## Siguiente ciclo
+Priorizar licencia exacta de repositorios 3D y lingüísticos; inventario de fuentes por activo; desarrollar recorrido interior esquemático con etiquetado de evidencia; ampliar SESH con lecciones previas, dictado solo con pronunciación convencional explícita, glosario, pruebas de persistencia real. Mantener separación paleontología/arqueología. No crear repositorio ni publicar sin autorización; cero gastos. No modificar otros proyectos ni producción. Gate V1.0 aún no alcanzado.

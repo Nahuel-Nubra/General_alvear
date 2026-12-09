@@ -1,0 +1,22 @@
+'use strict';
+const sources=[
+['Arqueología y arquitectura','Harvard — Digital Giza','https://giza.fas.harvard.edu/'],
+['Antropología e historia','UCLA — Encyclopedia of Egyptology','https://uee.ucla.edu/'],
+['Lengua y escritura','Thesaurus Linguae Aegyptiae','https://thesaurus-linguae-aegyptiae.de/'],
+['Papiros y cultura escrita','IFAO — investigación sobre escritura','https://www.ifao.egnet.net/recherche/operations/op19225/'],
+['Deidades y religión','UCLA — Encyclopedia of Egyptology','https://uee.ucla.edu/'],
+['Paleontología','Mansoura University — MUVP','https://muvp.mans.edu.eg/index.php/en/'],
+['Epigrafía','University of Chicago — Epigraphic Survey','https://isac.uchicago.edu/research-projects/epigraphic-survey'],
+['Museo y objetos','The Met — Open Access','https://www.metmuseum.org/hubs/open-access'],
+['Patrimonio egipcio','Ministerio de Turismo y Antigüedades','https://egymonuments.gov.eg/archaeological-sites/giza-plateau/']];
+const quiz=[{q:'¿Para qué rey se construyó la Gran Pirámide?',o:['Khufu (Keops)','Tutankamón','Ramsés II'],correct:0,ex:'Khufu fue el destinatario de la Gran Pirámide.',url:'https://egymonuments.gov.eg/monuments/the-great-pyramid/'},{q:'¿Qué disciplina estudia los fósiles?',o:['Epigrafía','Paleontología','Papirrología'],correct:1,ex:'La paleontología estudia la vida del pasado mediante fósiles.',url:'https://muvp.mans.edu.eg/index.php/en/'},{q:'¿Qué recurso se especializa en textos y vocabulario egipcio antiguo?',o:['Digital Giza','The Met Open Access','Thesaurus Linguae Aegyptiae'],correct:2,ex:'El TLA es una plataforma académica de textos y vocabulario.',url:'https://sae.saw-leipzig.de/en/project/tla'}];
+const $=id=>document.getElementById(id);
+for(const [topic,institution,url] of sources){const d=document.createElement('article');d.className='tile';const h=document.createElement('h3');h.textContent=topic;const a=document.createElement('a');a.textContent=institution;a.href=url;d.append(h,a);$('tiles').append(d);}
+let i=0,score=0,answered=false;
+function question(){answered=false;$('question').textContent=quiz[i].q;$('options').replaceChildren();$('answer').textContent='';$('next').disabled=true;$('next').textContent=i===quiz.length-1?'Reiniciar desafío':'Siguiente pregunta';quiz[i].o.forEach((o,j)=>{const b=document.createElement('button');b.textContent=o;b.addEventListener('click',()=>choose(j));$('options').append(b)});$('score').textContent=`Pregunta ${i+1}/${quiz.length} · Aciertos ${score}`;}
+function choose(j){if(answered)return;answered=true;const q=quiz[i];const ok=j===q.correct;if(ok)score++;$('answer').textContent=(ok?'Correcto. ':'Incorrecto. ')+q.ex+' ';const a=document.createElement('a');a.href=q.url;a.textContent='Fuente';$('answer').append(a);for(const b of $('options').children)b.disabled=true;$('next').disabled=false;$('score').textContent=`Pregunta ${i+1}/${quiz.length} · Aciertos ${score}`;}
+$('next').addEventListener('click',()=>{if(!answered)return;if(i===quiz.length-1){i=0;score=0}else i++;question()});question();
+const canvas=$('scene'),ctx=canvas.getContext('2d');const vertices=[[-1,0,-1],[1,0,-1],[1,0,1],[-1,0,1],[0,1.27,0]];const faces=[[0,1,4],[1,2,4],[2,3,4],[3,0,4]];
+function render(){const a=Number($('angle').value)*Math.PI/180;const c=Math.cos(a),s=Math.sin(a),tilt=.36;const projected=vertices.map(([x,y,z])=>{const X=x*c-z*s,Z=x*s+z*c;return [400+X*160,300-y*160*Math.cos(tilt)+Z*160*Math.sin(tilt),Z*Math.cos(tilt)+y*Math.sin(tilt)]});ctx.clearRect(0,0,800,420);ctx.fillStyle='rgba(0,0,0,.20)';ctx.beginPath();ctx.ellipse(400,330,245,65,0,0,2*Math.PI);ctx.fill();const ordered=faces.map((f,j)=>({f,j,depth:f.reduce((sum,k)=>sum+projected[k][2],0)/3})).sort((a,b)=>a.depth-b.depth);for(const {f,j} of ordered){const p=f.map(k=>projected[k]);const shade=.5+.5*Math.cos(a+j*Math.PI/2-1);ctx.fillStyle=`rgb(${Math.round(151+shade*68)},${Math.round(116+shade*55)},${Math.round(76+shade*38)})`;ctx.strokeStyle='#574830';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);p.slice(1).forEach(v=>ctx.lineTo(v[0],v[1]));ctx.closePath();ctx.fill();ctx.stroke();}ctx.fillStyle='#f5e9ce';ctx.font='20px system-ui';ctx.fillText('KHUFU / Modelo esquemático',24,35);}
+function rotate(delta){$('angle').value=(Number($('angle').value)+delta+360)%360;render()}
+$('angle').addEventListener('input',render);$('left').addEventListener('click',()=>rotate(-15));$('right').addEventListener('click',()=>rotate(15));$('reset').addEventListener('click',()=>{$('angle').value=35;render()});render();
