@@ -22,3 +22,6 @@ Endurecimiento de progreso local SESH: rechaza registros incoherentes, enteros i
 
 ## Iteración de arquitectura — 09/12/2026
 Añadido docs/ARCHITECTURE.md: contrato de contenidos, arquitectura incremental, criterios de aceptación y plan de despliegue condicionado. Lectura posterior idéntica al contenido enviado; comprobación de presencia de gates realizada. Sin cambios de código ejecutable ni pruebas de navegador nuevas. Maestro NUBRA-MAX: 404, aplicado núcleo. Próximo incremento: lección previa SESH y auditoría primaria de licencias. Versión funcional permanece V0.2.1.
+
+## V0.2.2 — 09/12/2026
+Guía preparatoria desplegable por nivel SESH, con enlace a las referencias ya presentes y advertencia de transliteración. No se añaden signos, fuentes externas ni activos; formulación original basada en contenidos previos (consulta registrada 08/12). Derechos de redistribución de fuentes no asumidos. QA: compilación sintáctica V8 de ambos JS y comprobación de sincronización inline; navegador, lector de pantalla y revisión científica pendientes. Maestro 404, aplicado núcleo. Próximo: probar interacción y persistencia nativa, auditar licencias primarias. Sin cambios en main.
