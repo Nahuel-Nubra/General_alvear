@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const read = p => fs.readFileSync(p, 'utf8');
+const index = read('index.html');
+const scripts = [...index.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);
+assert.deepEqual(scripts, ['app.js','sesh.js']);
+for (const path of scripts) new Function(read(path));
+const inline = index.replace(/<script src="(app|sesh)\.js"><\/script>/g, (_,name)=>'<script>'+read(name+'.js')+'</script>');
+assert.equal(inline.trim(),read('demo.html').trim(),'Demo desincronizada');
+console.log('PASS: orden de scripts, sintaxis y sincronización de demo');
