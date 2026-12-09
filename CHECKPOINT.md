@@ -19,3 +19,6 @@ Priorizar licencia exacta de repositorios 3D y lingüísticos; inventario de fue
 
 ## V0.2.1 — 09/12/2026
 Endurecimiento de progreso local SESH: rechaza registros incoherentes, enteros inseguros, fechas negativas y campos ajenos; conserva registros válidos. Accesibilidad: enlace de salto al contenido y foco visible en summary. Demo sincronizada. Código original, sin activos externos. QA ejecutado en motor JavaScript V8: 7 casos del validador aprobados, compilación sintáctica de app.js y sesh.js, comprobación estática del destino del enlace. Prueba reproducible: node test_storage.cjs (archivo añadido; ejecución Node pendiente). Pruebas navegador, persistencia nativa y WCAG pendientes. NUBRA-MAX-MASTER.md consultado: 404; se aplicó núcleo. Siguiente: auditoría primaria de licencias y recorrido esquemático interior. No se modifica main.
+
+## Iteración de arquitectura — 09/12/2026
+Añadido docs/ARCHITECTURE.md: contrato de contenidos, arquitectura incremental, criterios de aceptación y plan de despliegue condicionado. Lectura posterior idéntica al contenido enviado; comprobación de presencia de gates realizada. Sin cambios de código ejecutable ni pruebas de navegador nuevas. Maestro NUBRA-MAX: 404, aplicado núcleo. Próximo incremento: lección previa SESH y auditoría primaria de licencias. Versión funcional permanece V0.2.1.
