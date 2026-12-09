@@ -40,3 +40,6 @@ Añadido test_content.cjs (5e1263ebfabc41b5f2d3bbadd90c143024f339fd), código or
 
 ## Corrección de versión visible — 09/12/2026
 Index y demo muestran V0.2.3, sin cambios funcionales. QA previo: una etiqueta antigua por archivo, coincidencia exacta del HTML al excluir scripts, dos scripts inline idénticos a módulos tras trim y compilación sintáctica V8 de ambos. Lectura posterior de ambos HTML idéntica. Maestro 404; núcleo aplicado. Historial de búsqueda incompleto, se usó lectura directa y SHA de blob. Sin fuentes ni activos nuevos. Pendientes pruebas nativas, navegador, WCAG y explorador interior.
+
+## V0.2.4 — 09/12/2026
+Explorador: guía desplegable de interpretación que distingue evidencia enlazada, reconstrucción geométrica y límites inferenciales. Texto original, sin fuentes ni activos nuevos; referencia institucional preexistente, no revalidada en este ciclo. QA: ancla única, sincronización exacta de baseline y demo regenerada, compilación V8 de ambos JS, presencia de guía y versión, lectura posterior exacta de ambos HTML. Node nativo, navegador, WCAG y recorrido interior pendientes. Maestro 404; núcleo aplicado. Historial de búsqueda incompleto. Sin cambios main ni despliegue. Reproducir: node test_demo.cjs.
