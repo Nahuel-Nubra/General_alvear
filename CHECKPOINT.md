@@ -28,3 +28,6 @@ Guía preparatoria desplegable por nivel SESH, con enlace a las referencias ya p
 
 ## Auditoría de derechos — 09/12/2026
 Añadido docs/LICENSE-AUDIT.md; verificación primaria de README JSesh y política Met, corrección de licencia JSesh a CeCILL-C con excepciones por archivo. Cinco recursos restantes sin autorización de integración. Lectura posterior del registro idéntica al contenido enviado. Sin cambios ejecutables, pruebas de navegador no realizadas. Maestro en develop: 404; núcleo aplicado. Versión V0.2.2 conservada. Próximo: completar licencias y pruebas de SESH.
+
+## V0.2.3 — 09/12/2026
+SESH: función pura nextRecord, saturación de contadores antes del límite seguro del validador, conserva intervalos y reinicio por error. Código original sin fuentes o activos nuevos. QA V8: seis intervalos, reinicio y saturación aprobados (8 casos); sintaxis sesh.js y coincidencia demo verificadas. test_review.cjs añadido; ejecución Node y navegador pendientes. Maestro 404, núcleo aplicado. Próximo: pruebas nativas y recorrido interior. Sin cambios main.
